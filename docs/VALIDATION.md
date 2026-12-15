@@ -5,6 +5,7 @@
 - **37 testes Django**, executados em SQLite temporário: autenticação e CSRF, isolamento de clínicas e relações, perfis de acesso, agenda e conflitos, datas e limites, refração e desenho, finalização imutável, revisão auditada, checklist cirúrgico, pagamentos, CSV, imagens privadas, cadastro da clínica, demonstração restrita e integração de IA simulada.
 - **11 testes frontend**: 4 testes de transposição e 7 fluxos React com API simulada, incluindo login demo, cadastro, conflito de agenda, gravação de evolução, proteção de notas não salvas, restrição da recepção e IA desativada.
 - Compilação TypeScript e build Vite.
+- Tipos `vite/client` configurados e `noUncheckedSideEffectImports` ativo: o erro de reconhecimento de `./styles.css` foi reproduzido antes da correção e eliminado pela declaração do ambiente Vite.
 - Ruff e formatação Python; Prettier no frontend.
 - `manage.py check` e ausência de migrações pendentes no código.
 - GitHub Actions configurado para `main`, `dev` e pull requests.

@@ -95,11 +95,14 @@ Abra http://localhost:8080. O Compose fornecido é exclusivo para demonstração
 .\.venv\Scripts\python.exe backend\manage.py test clinic
 cd frontend
 npm.cmd run format:check
+npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
 ```
 
 Os testes cobrem isolamento entre clínicas, perfis, CSRF, agenda, imutabilidade de evoluções, uploads privados, exportação CSV, consentimento do copiloto, cálculos ópticos e formulários React. As chamadas ao provedor de IA são simuladas nos testes. Não representam validação clínica nem homologação das integrações.
+
+O TypeScript carrega os tipos de cliente do Vite para reconhecer imports de CSS, fontes e outros arquivos. A verificação de imports com efeitos colaterais está ativa também no build. No VS Code, o workspace aponta para a versão TypeScript instalada em `frontend/node_modules`; se o editor solicitar a escolha, selecione **Use Workspace Version**.
 
 ## Organização
 
