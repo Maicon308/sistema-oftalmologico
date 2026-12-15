@@ -777,8 +777,8 @@ function PioChart({ records }: { records: Encounter[] }) {
       <svg viewBox="0 0 290 150" role="img" aria-label="Evolução registrada de pressão intraocular">
         {[min, (min + max) / 2, max].map((v) => (
           <g key={v}>
-            <line x1="30" x2="265" y1={y(v)} y2={y(v)} stroke="#e9eeea" />
-            <text x="7" y={y(v) + 4} fontSize="10" fill="#929b95">
+            <line x1="30" x2="265" y1={y(v)} y2={y(v)} stroke="var(--line)" />
+            <text x="7" y={y(v) + 4} fontSize="10" fill="var(--muted)">
               {v.toFixed(0)}
             </text>
           </g>
@@ -787,7 +787,7 @@ function PioChart({ records }: { records: Encounter[] }) {
           <g key={eye}>
             <polyline
               fill="none"
-              stroke={j ? '#bd9c6c' : '#396e5d'}
+              stroke={j ? 'var(--chart-oe)' : 'var(--chart-od)'}
               strokeWidth="2.5"
               points={data
                 .map((r, i) =>
@@ -802,7 +802,7 @@ function PioChart({ records }: { records: Encounter[] }) {
                   cx={x(i)}
                   cy={y(Number(r[`pio_${eye}`]))}
                   r="4"
-                  fill={j ? '#bd9c6c' : '#396e5d'}
+                  fill={j ? 'var(--chart-oe)' : 'var(--chart-od)'}
                 >
                   <title>
                     {eye.toUpperCase()}: {r[`pio_${eye}`]} mmHg · {dateLabel(r.created_at)}
@@ -813,14 +813,14 @@ function PioChart({ records }: { records: Encounter[] }) {
           </g>
         ))}
         {data.map((r, i) => (
-          <text key={r.id} x={x(i)} y="137" textAnchor="middle" fontSize="9" fill="#929b95">
+          <text key={r.id} x={x(i)} y="137" textAnchor="middle" fontSize="9" fill="var(--muted)">
             {dateLabel(r.created_at, { month: 'short', year: '2-digit' })}
           </text>
         ))}
       </svg>
       <div className="chart-legend">
         <span>
-          <i className="dot green" />
+          <i className="dot od" />
           OD
         </span>
         <span>
@@ -873,17 +873,24 @@ function OcularDrawing({ value, onChange }: { value: Drawing; onChange: (v: Draw
           active.current = false
         }}
       >
-        <rect width="600" height="260" fill="#fcfcf8" />
+        <rect width="600" height="260" fill="var(--surface-soft)" />
         {[165, 435].map((cx, i) => (
-          <g key={cx} stroke="#b9c8bf" fill="none">
+          <g key={cx} stroke="#a5b4c6" fill="none">
             <circle cx={cx} cy="124" r="85" />
             <circle cx={cx} cy="124" r="80" strokeDasharray="3 5" />
             <ellipse cx={cx + (i ? -30 : 30)} cy="124" rx="9" ry="13" />
             <path
               d={`M ${cx + (i ? -30 : 30)} 124 Q ${cx} 80 ${cx + (i ? 30 : -30)} 57 M ${cx + (i ? -30 : 30)} 124 Q ${cx} 155 ${cx + (i ? 35 : -35)} 190 M ${cx + (i ? -30 : 30)} 124 Q ${cx} 100 ${cx + (i ? 65 : -65)} 99 M ${cx + (i ? -30 : 30)} 124 Q ${cx} 135 ${cx + (i ? 65 : -65)} 153`}
             />
-            <circle cx={cx + (i ? 8 : -8)} cy="125" r="3" fill="#bdc6ba" />
-            <text x={cx} y="236" textAnchor="middle" fill="#617268" stroke="none" fontSize="12">
+            <circle cx={cx + (i ? 8 : -8)} cy="125" r="3" fill="#879bb4" />
+            <text
+              x={cx}
+              y="236"
+              textAnchor="middle"
+              fill="var(--muted)"
+              stroke="none"
+              fontSize="12"
+            >
               {i ? 'OE · OLHO ESQUERDO' : 'OD · OLHO DIREITO'}
             </text>
           </g>
