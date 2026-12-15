@@ -2,7 +2,9 @@
 
 ## Desenvolvimento
 
-`scripts/start-dev.ps1` prepara dependências e inicia backend em `127.0.0.1:8017` e frontend em `127.0.0.1:5173`. Ele conserva `.env` existente e recusa portas já ocupadas. `scripts/stop-dev.ps1` só encerra os PIDs registrados se a data de início ainda corresponder, evitando atingir processos que reutilizaram o mesmo PID.
+`Iniciar-Iris.bat` executa `scripts/start-dev.ps1`, prepara dependências, inicia backend em `127.0.0.1:8017` e frontend em `127.0.0.1:5173` e abre o navegador após verificar a comunicação entre os serviços. Ele conserva `.env` existente, reutiliza serviços Íris já ativos e recusa portas ocupadas por outros serviços. As dependências são conferidas por hash dos arquivos de versões, evitando reinstalação em toda abertura.
+
+`Parar-Iris.bat` executa `scripts/stop-dev.ps1`, que só encerra os PIDs registrados e seus processos filhos se a data de início ainda corresponder, evitando atingir processos que reutilizaram o mesmo PID. Serviços iniciados manualmente antes do primeiro uso do `.bat` não são registrados retroativamente pelo iniciador.
 
 O Compose entregue também é local. Não é uma configuração pronta para internet: fixa o modo de demonstração e publica apenas a porta 8080 no loopback. Docker não estava disponível na máquina de implementação; os containers precisam ser construídos e validados no ambiente de destino.
 

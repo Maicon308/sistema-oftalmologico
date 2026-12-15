@@ -9,6 +9,7 @@
 - `manage.py check` e ausência de migrações pendentes no código.
 - GitHub Actions configurado para `main`, `dev` e pull requests.
 - Verificação HTTP real através do proxy Vite: login com CSRF e respostas 200 para sessão, painel e todas as coleções da API. Os dados de demonstração permaneceram preservados.
+- Iniciadores Windows validados: execução de `Iniciar-Iris.bat`, reutilização de serviços ativos, inicialização do zero, espera por disponibilidade da API/interface, abertura do navegador e encerramento por `Parar-Iris.bat`, incluindo o processo filho do Python. A reinicialização reaproveitou as dependências já instaladas.
 
 Os testes de componentes executam em DOM simulado. Não validam o layout em um navegador real, comportamento específico de stylus, impressão real, microfone ou câmera.
 

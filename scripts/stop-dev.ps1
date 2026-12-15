@@ -9,8 +9,12 @@ foreach ($service in @('backend','frontend')) {
     if ($serviceProcess) {
         $startKey = $service + 'Start'
         if ($serviceProcess.StartTime.ToUniversalTime().ToString('o') -eq $processData.$startKey) {
-            Stop-Process -InputObject $serviceProcess
-            Write-Host "Serviço $service encerrado."
+            # Include the interpreter child started by the Windows virtualenv launcher.
+            & taskkill.exe /PID $serviceProcess.Id /T /F | Out-Null
+            if ($LASTEXITCODE -ne 0 -and (Get-Process -Id $servicePid -ErrorAction SilentlyContinue)) {
+                throw "Nao foi possivel encerrar o servico $service."
+            }
+            Write-Host "Servico $service encerrado."
         } else { Write-Warning "PID $servicePid pertence a outro processo; preservado." }
     }
 }

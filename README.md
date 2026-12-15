@@ -28,7 +28,11 @@ A base acompanha os projetos Barbearia e ERP do proprietário: **React, TypeScri
 
 ## Executar no Windows
 
-Pré-requisitos: Python 3.13 e Node.js 24 LTS (ou versão compatível com Vite 7). No PowerShell, dentro da pasta do projeto:
+Pré-requisitos: Python 3.13 e Node.js 24 LTS (ou versão compatível com Vite 7). Dê dois cliques em **`Iniciar-Iris.bat`**, na raiz do projeto. Ele prepara o ambiente, aguarda os serviços ficarem prontos e abre o navegador automaticamente.
+
+Se o sistema já estiver em execução, o iniciador reutiliza os serviços. As dependências são reinstaladas apenas quando necessário. Não é preciso manter uma janela de terminal aberta.
+
+Também é possível iniciar pelo PowerShell, dentro da pasta do projeto:
 
 ```powershell
 .\scripts\start-dev.ps1
@@ -36,13 +40,13 @@ Pré-requisitos: Python 3.13 e Node.js 24 LTS (ou versão compatível com Vite 7
 
 Abra **http://127.0.0.1:5173** e clique em **Explorar demonstração**. O backend usa a porta **8017**, para evitar os serviços dos outros projetos. O script usa processos ocultos e salva os logs em `.runtime/`.
 
-Para encerrar os processos iniciados pelo script:
+Para encerrar, dê dois cliques em **`Parar-Iris.bat`** ou execute:
 
 ```powershell
 .\scripts\stop-dev.ps1
 ```
 
-O iniciador não encerra processos existentes nem sobrescreve `.env`. Se a política local do PowerShell impedir scripts, execute os comandos manuais abaixo; não é necessário alterar a política do computador.
+O iniciador não encerra processos de outros serviços nem sobrescreve `.env`. Os arquivos `.bat` liberam a execução dos scripts apenas no processo PowerShell iniciado por eles, sem alterar permanentemente a política do computador. Se uma política corporativa impedir a execução, utilize os comandos manuais abaixo.
 
 ### Inicialização manual
 
